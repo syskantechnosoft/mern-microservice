@@ -1,0 +1,41 @@
+# System Architecture Design: Enterprise E-Commerce Platform
+
+## 1. Overview
+This platform is designed as a modular, event-driven microservices architecture. It prioritizes scalability, observability, and decoupled service communication.
+
+## 2. Component Architecture
+
+### API Gateway (The Entry Point)
+- **Role**: Centralized entry point, routing, rate limiting (Redis-backed), and API versioning.
+- **Aggregation**: Combines Swagger docs from all downstream services into a single UI.
+- **Security**: Validates JWTs before forwarding requests.
+
+### Microservices
+1. **Auth Service**: Handles user registration, login, and JWT issuance. Manages RBAC.
+2. **Product Service**: Manages the product catalog. Uses Redis for high-read performance.
+3. **Order Service**: Manages order placement and lifecycle. Publishes `OrderPlaced` events.
+4. **Inventory Service**: Listens for `OrderPlaced` events and updates stock levels asynchronously.
+5. **Notification Service**: Listens for various events (e.g., `OrderPlaced`, `UserRegistered`) to send emails/SMS.
+6. **Shipping Service**: Manages carrier integration and shipment tracking.
+
+## 3. Distributed Patterns
+
+### Event-Driven Communication (Kafka)
+- **Pattern**: Pub/Sub via Kafka.
+- **Exact-Once Semantics**: Achieved through idempotent producers and transactional consumers.
+- **Partitioning**: Messages partitioned by `orderId` or `productId` to ensure ordered processing within a partition.
+
+### Caching (Redis)
+- **Strategy**: Cache-Aside for product catalog.
+- **Invalidation**: TTL-based and event-driven (invalidate on product update).
+
+### Observability (ELK & Prometheus)
+- **Centralized Logging**: Structured JSON logs with `correlationId` sent to Logstash → Elasticsearch → Kibana.
+- **Monitoring**: Prometheus scrapes `/metrics` endpoints. Grafana provides dashboards for RPS, Latency, and Error rates.
+
+## 4. Network & Security
+- **Private Network**: All microservices reside on a private Docker bridge network. Only the API Gateway exposes port 80/443.
+- **Stateless Auth**: JWT-based authentication. Claims include user roles for RBAC.
+
+## 5. Deployment Overview
+Utilizes `docker-compose` for local development and optimized `Dockerfile`s (multi-stage builds) for production readiness.

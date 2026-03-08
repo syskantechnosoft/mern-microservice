@@ -1,0 +1,26 @@
+# Step 1: Architecture Design & Infrastructure Setup
+
+This plan outlines the initial design and infrastructure setup for the microservices e-commerce platform.
+
+## Proposed Changes
+
+### Infrastructure
+- [NEW] [docker-compose.yml](file:///d:/Training/API First Comviva/mern-microservice/docker-compose.yml): Centralized infrastructure management including Kafka, Redis, MySQL, ELK Stack, and Prometheus/Grafana.
+- [NEW] [architecture_design.md](file:///C:/Users/syska/.gemini/antigravity/brain/3c508090-2143-4eb5-9862-5506a66b69cb/architecture_design.md): Detailed architectural document explaining the system design, patterns, and trade-offs.
+
+### Scaffolding
+- Define the directory structure for all microservices:
+  - `api-gateway/`
+  - `auth-service/`
+  - `product-service/`
+  - `order-service/`
+  - `inventory-service/`
+  - `notification-service/`
+  - `shipping-service/`
+
+## Verification Plan
+
+### Manual Verification
+- Review the architecture document for alignment with requirements.
+- Validate the [docker-compose.yml](file:///d:/Training/API%20First%20Comviva/mern-microservice/docker-compose.yml) structure.
+- Verify the proposed microservices scaffolding.

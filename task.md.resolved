@@ -1,0 +1,19 @@
+# Task: Design and Implement Microservices E-Commerce Platform
+
+- [x] Phase 1: Architecture Design & Infrastructure Setup
+    - [x] Create System Architecture Document
+    - [x] Design Docker Compose for Infrastructure
+    - [x] Outline Microservices Scaffolding Plan
+- [/] Phase 2: Microservices Implementation
+    - [/] Auth Microservice (TDD)
+    - [ ] API Gateway (TDD)
+    - [ ] Product Microservice (TDD)
+    - [ ] Order Microservice (TDD)
+    - [ ] Inventory Microservice (TDD)
+- [ ] Phase 3: Observability & Logging
+    - [ ] Configure ELK Stack
+    - [ ] Configure Prometheus & Grafana
+- [ ] Phase 4: Integration & Verification
+    - [ ] Kafka Event Integration
+    - [ ] E2E Testing
+    - [ ] Final Walkthrough
